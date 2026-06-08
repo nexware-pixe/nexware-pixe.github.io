@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NexWare — 다음 세대 소프트웨어</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg:#0d0e14;--bg2:#13151f;--bg3:#1a1d2b;--border:rgba(255,255,255,0.08);--border-hover:rgba(255,255,255,0.18);--text:#f0f0f5;--text-muted:#8891ae;--accent:#7b6ef6;--accent2:#5ee4c3;--accent-glow:rgba(123,110,246,0.35); }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100vh;overflow-x:hidden; }
+
+  /* NAV */
+  nav { position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:rgba(13,14,20,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border); }
+  .logo-wrap { display:flex;flex-direction:column;gap:1px;text-decoration:none; }
+  .logo-main { font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem;color:var(--text);line-height:1; }
+  .logo-main span { color:var(--accent); }
+  .logo-sub { font-size:0.55rem;color:var(--text-muted);letter-spacing:0.05em; }
+  .logo-sub em { color:var(--accent);font-style:normal; }
+  .nav-links { display:flex;gap:2rem;list-style:none; }
+  .nav-links a { color:var(--text-muted);text-decoration:none;font-size:0.875rem;transition:color 0.2s; }
+  .nav-links a:hover { color:var(--text); }
+  .nav-cta { background:var(--accent);color:#fff;border:none;padding:0.5rem 1.25rem;border-radius:8px;font-size:0.875rem;font-weight:500;cursor:pointer;font-family:'Noto Sans KR',sans-serif;text-decoration:none;transition:opacity 0.2s; }
+  .nav-cta:hover { opacity:0.88; }
+
+  /* HERO */
+  .hero { min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden; }
+  .hero::before { content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(123,110,246,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(123,110,246,0.04) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,black 40%,transparent 100%);pointer-events:none; }
+  .blob { position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none; }
+  .blob-1 { width:500px;height:500px;background:var(--accent);top:-100px;left:50%;transform:translateX(-60%);opacity:0.18; }
+  .blob-2 { width:300px;height:300px;background:var(--accent2);bottom:80px;right:-60px;opacity:0.12; }
+
+  .hero-badge { display:inline-flex;align-items:center;gap:6px;background:rgba(123,110,246,0.12);border:1px solid rgba(123,110,246,0.3);color:#a89df8;font-size:0.75rem;font-weight:500;padding:0.3rem 0.85rem;border-radius:99px;margin-bottom:1.8rem;letter-spacing:0.04em; }
+  .badge-dot { width:6px;height:6px;background:var(--accent2);border-radius:50%;animation:pulse 2s infinite; }
+
+  .hero-title { font-size:clamp(2.6rem,6vw,5rem);font-weight:900;line-height:1.1;letter-spacing:-0.03em;margin-bottom:1.2rem; }
+  .hero-title em { font-style:normal;background:linear-gradient(135deg,var(--accent) 20%,var(--accent2) 80%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+
+  .hero-sub { color:var(--text-muted);font-size:1.05rem;line-height:1.75;max-width:500px;margin-bottom:3rem; }
+
+  /* BRAND MEANING */
+  .brand-tag { display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:0.5rem 1rem;font-size:0.82rem;color:var(--text-muted);margin-bottom:4rem; }
+  .brand-tag strong { color:var(--text); }
+  .brand-tag .accent { color:var(--accent); }
+  .brand-tag .accent2 { color:var(--accent2); }
+
+  /* PROGRAMS */
+  .section { padding:5rem 2rem; }
+  .section-label { text-align:center;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem;font-weight:500; }
+  .section-title { text-align:center;font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:900;letter-spacing:-0.025em;margin-bottom:0.75rem; }
+  .section-sub { text-align:center;color:var(--text-muted);font-size:0.95rem;max-width:440px;margin:0 auto 3rem;line-height:1.7; }
+
+  .programs-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;max-width:1000px;margin:0 auto; }
+
+  .program-card { background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:2rem;text-decoration:none;color:var(--text);transition:border-color 0.25s,transform 0.2s,background 0.25s;position:relative;overflow:hidden;display:flex;flex-direction:column; }
+  .program-card::before { content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform 0.3s ease; }
+  .program-card:hover { border-color:rgba(123,110,246,0.4);transform:translateY(-4px);background:var(--bg3); }
+  .program-card:hover::before { transform:scaleX(1); }
+
+  .program-card.coming-soon { opacity:0.55;pointer-events:none; }
+
+  .card-top { display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.2rem; }
+  .card-icon { width:48px;height:48px;background:rgba(123,110,246,0.12);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem; }
+  .card-status { font-size:0.68rem;font-weight:700;padding:0.2rem 0.6rem;border-radius:99px; }
+  .status-live { background:rgba(94,228,195,0.12);color:var(--accent2); }
+  .status-soon { background:rgba(255,255,255,0.06);color:var(--text-muted); }
+
+  .card-name { font-size:1.2rem;font-weight:900;letter-spacing:-0.02em;margin-bottom:0.4rem; }
+  .card-desc { font-size:0.85rem;color:var(--text-muted);line-height:1.65;margin-bottom:1.5rem;flex:1; }
+
+  .card-tags { display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.5rem; }
+  .card-tag { font-size:0.7rem;background:var(--bg3);border:1px solid var(--border);color:var(--text-muted);padding:0.2rem 0.55rem;border-radius:99px; }
+
+  .card-btn { display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;border:none;padding:0.6rem 1.25rem;border-radius:9px;font-size:0.85rem;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:opacity 0.2s;text-decoration:none;align-self:flex-start; }
+  .card-btn:hover { opacity:0.88; }
+  .card-btn-outline { background:transparent;border:1px solid var(--border-hover);color:var(--text-muted); }
+
+  /* STATS */
+  .stats-row { display:flex;gap:3rem;justify-content:center;flex-wrap:wrap;padding:3rem 2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);max-width:700px;margin:0 auto; }
+  .stat { text-align:center; }
+  .stat-num { font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;line-height:1; }
+  .stat-num span { color:var(--accent); }
+  .stat-label { font-size:0.7rem;color:var(--text-muted);letter-spacing:0.12em;text-transform:uppercase;margin-top:4px; }
+  .stat-divider { width:1px;height:40px;background:var(--border);align-self:center; }
+
+  /* FOOTER */
+  footer { border-top:1px solid var(--border);padding:2.5rem 3rem;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:2rem;margin-top:2rem; }
+  .footer-left { display:flex;flex-direction:column;gap:0.4rem; }
+  .footer-logo { font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem; }
+  .footer-logo span { color:var(--accent); }
+  .footer-meaning { font-size:0.7rem;color:var(--text-muted); }
+  .footer-meaning em { color:var(--accent);font-style:normal; }
+  .footer-meaning em2 { color:var(--accent2);font-style:normal; }
+  .footer-links { display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center; }
+  .footer-links a { font-size:0.78rem;color:var(--text-muted);text-decoration:none;transition:color 0.2s; }
+  .footer-links a:hover { color:var(--text); }
+  .footer-copy { font-size:0.75rem;color:var(--text-muted);margin-top:0.25rem; }
+
+  .sep { width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);max-width:1000px;margin:0 auto; }
+
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+  @media(max-width:640px){nav{padding:1rem 1.25rem;}.nav-links{display:none;}.hero{padding:7rem 1.25rem 4rem;}footer{flex-direction:column;padding:2rem 1.25rem;}.stats-row{gap:1.5rem;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo-wrap" href="home.html">
+    <div class="logo-main">Nex<span>Ware</span></div>
+    <div class="logo-sub"><em>Nex</em>t <em>soft</em>ware</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="home.html">홈</a></li>
+    <li><a href="notice.html">공지사항</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="support.html">문의하기</a></li>
+  </ul>
+  <a href="mailto:nexware9939@gmail.com" class="nav-cta">문의하기</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="hero-badge">
+    <div class="badge-dot"></div>
+    NexWare — 1인 개발 소프트웨어
+  </div>
+
+  <h1 class="hero-title">
+    더 나은 도구,<br/>
+    <em>더 나은 일상.</em>
+  </h1>
+
+  <p class="hero-sub">
+    NexWare는 개발자가 직접 만드는 실용적인 소프트웨어 모음이에요.<br/>
+    복잡하지 않고, 필요한 것만 담았어요.
+  </p>
+
+  <div class="brand-tag">
+    💡 <strong>NexWare</strong>란? &nbsp;
+    <span class="accent">Nex</span>t + <span class="accent2">soft</span>ware —
+    다음 세대를 위한 소프트웨어
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- STATS -->
+<div style="padding:3rem 2rem;">
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">1<span>+</span></div><div class="stat-label">Programs</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="stat-num">8<span>+</span></div><div class="stat-label">Features</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="stat-num" style="color:var(--accent2)">무료</div><div class="stat-label">Basic</div></div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- PROGRAMS -->
+<section class="section">
+  <div class="section-label">프로그램</div>
+  <h2 class="section-title">NexWare 소프트웨어</h2>
+  <p class="section-sub">직접 만들고, 직접 쓰는 실용적인 프로그램들이에요.</p>
+
+  <div class="programs-grid">
+    <!-- ToolTem -->
+    <div class="program-card" onclick="location.href='tooltem.html'" style="cursor:pointer;">
+      <div class="card-top">
+        <div class="card-icon">🧰</div>
+        <span class="card-status status-live">출시됨</span>
+      </div>
+      <div class="card-name">ToolTem</div>
+      <div class="card-desc">그림판, 번역기, 단어장, 메모장, 음악 플레이어, AI 기능, 룰렛, 주사위까지 — 자주 쓰는 도구들을 하나로 묶었어요.</div>
+      <div class="card-tags">
+        <span class="card-tag">🎨 그림판</span>
+        <span class="card-tag">🌐 번역기</span>
+        <span class="card-tag">📚 단어장</span>
+        <span class="card-tag">✨ AI</span>
+        <span class="card-tag">🎵 음악</span>
+      </div>
+      <a href="tooltem.html" class="card-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        자세히 보기
+      </a>
+    </div>
+
+    <!-- Coming Soon 1 -->
+    <div class="program-card coming-soon">
+      <div class="card-top">
+        <div class="card-icon">🔧</div>
+        <span class="card-status status-soon">준비 중</span>
+      </div>
+      <div class="card-name">???</div>
+      <div class="card-desc">다음 프로그램을 개발 중이에요. 곧 공개될 예정입니다. 공지사항에서 업데이트를 확인해주세요!</div>
+      <div class="card-tags">
+        <span class="card-tag">Coming Soon</span>
+      </div>
+      <span class="card-btn card-btn-outline">출시 예정</span>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-logo">Nex<span>Ware</span></div>
+    <div class="footer-meaning"><em>Nex</em>t <em2>soft</em2>ware — 다음 세대를 위한 소프트웨어</div>
+    <div class="footer-copy">© 2026 NexWare. 1인 개발 프로젝트입니다.</div>
+  </div>
+  <div class="footer-links">
+    <a href="notice.html">공지사항</a>
+    <a href="faq.html">FAQ</a>
+    <a href="support.html">문의하기</a>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="mailto:nexware9939@gmail.com">nexware9939@gmail.com</a>
+  </div>
+</footer>
+
+</body>
+</html>
